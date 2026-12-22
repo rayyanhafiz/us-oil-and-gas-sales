@@ -1,0 +1,34 @@
+// Measures from the Sales table in Oil_Gas_Sales.pbix
+// Oil is in millions of barrels and gas is in billions of cubic feet.
+
+Oil sales =
+DIVIDE(SUM('Sales'[Oil barrels]), 1000000)
+
+Oil 2024 =
+CALCULATE([Oil sales], 'Sales'[Year] = 2024)
+
+Oil 2025 =
+CALCULATE([Oil sales], 'Sales'[Year] = 2025)
+
+Oil change =
+IF(NOT ISBLANK([Oil 2025]), DIVIDE([Oil 2025] - [Oil 2024], [Oil 2024]))
+
+Oil leaders =
+VAR V = [Oil 2025]
+RETURN IF(V > 0 && RANKX(ALLSELECTED('Sales'[Area]), [Oil 2025], V, DESC, DENSE) <= 5, V)
+
+Gas sales =
+DIVIDE(SUM('Sales'[Gas Mcf]), 1000000)
+
+Gas 2024 =
+CALCULATE([Gas sales], 'Sales'[Year] = 2024)
+
+Gas 2025 =
+CALCULATE([Gas sales], 'Sales'[Year] = 2025)
+
+Gas change =
+IF(NOT ISBLANK([Gas 2025]), DIVIDE([Gas 2025] - [Gas 2024], [Gas 2024]))
+
+Gas leaders =
+VAR V = [Gas 2025]
+RETURN IF(V > 0 && RANKX(ALLSELECTED('Sales'[Area]), [Gas 2025], V, DESC, DENSE) <= 5, V)
